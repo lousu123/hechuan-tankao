@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>禾川碳烤·烧鸟烧羊 · 运营诊断与增长报告</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+:root {
+  --crimson: #8B1A1A; --gold: #D4A853; --charcoal: #2D2D2D;
+  --smoke: #F5F0EB; --cream: #FEFCF6; --black: #1A1A2E;
+  --gray: #64748B; --border: #E2E8F0; --card-bg: #FFFFFF;
+  --amber: #F4A940; --jade: #1F7A5E;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans SC',sans-serif;color:#1E293B;background:var(--smoke);line-height:1.8}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:70vh;background:linear-gradient(160deg,#1A1A1A 0%,#2D2D2D 35%,#4A1A1A 65%,#6B2A2A 100%);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,168,83,0.08) 0%,rgba(212,168,83,0.02) 40%,transparent 70%);
+  top:-150px;left:50%;transform:translateX(-50%);animation:glowFire 8s ease-in-out infinite;
+}
+@keyframes glowFire{0%,100%{opacity:0.6}50%{opacity:1}}
+.hero-particles{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(2px 2px at 20% 30%,rgba(212,168,83,0.3),transparent),
+             radial-gradient(2px 2px at 40% 70%,rgba(255,200,100,0.2),transparent),
+             radial-gradient(2px 2px at 60% 20%,rgba(212,168,83,0.25),transparent),
+             radial-gradient(2px 2px at 80% 60%,rgba(255,200,100,0.15),transparent);
+}
+.hero-content{text-align:center;z-index:1;padding:2rem;max-width:1000px;position:relative}
+.hero-tag{
+  display:inline-block;background:rgba(212,168,83,0.15);border:1px solid var(--gold);
+  color:var(--gold);padding:0.35rem 1.8rem;border-radius:50px;font-size:0.8rem;
+  letter-spacing:3px;margin-bottom:1rem;backdrop-filter:blur(4px);
+}
+.hero h1{
+  font-family:'Noto Serif SC',serif;font-size:clamp(2rem,5vw,3.8rem);
+  color:#fff;font-weight:900;line-height:1.15;
+}
+.hero h1 span{color:var(--gold)}
+.hero-sub{
+  font-size:clamp(0.9rem,1.5vw,1.15rem);color:rgba(255,255,255,0.5);
+  margin-top:0.5rem;letter-spacing:3px;font-weight:300;
+}
+.hero-badge{
+  display:inline-block;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  color:var(--gold);padding:0.3rem 1.5rem;border-radius:50px;font-size:0.75rem;
+  margin-top:1rem;letter-spacing:2px;
+}
+.hero-meta{
+  display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;
+}
+.hero-meta-item{text-align:center;padding:0.6rem 1.2rem;background:rgba(255,255,255,0.05);border-radius:10px;border:1px solid rgba(255,255,255,0.08)}
+.hero-meta-num{color:var(--gold);font-size:1.2rem;font-weight:700}
+.hero-meta-label{font-size:0.68rem;color:rgba(255,255,255,0.45);margin-top:0.1rem}
+.hero-cta{
+  margin-top:1.8rem;display:inline-block;padding:0.85rem 2.2rem;
+  background:linear-gradient(135deg,var(--gold),#C9943A);color:#1A1A1A;
+  border-radius:50px;font-size:1rem;font-weight:700;text-decoration:none;
+  letter-spacing:2px;box-shadow:0 8px 25px rgba(212,168,83,0.3);transition:all 0.3s;
+}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(212,168,83,0.45)}
+
+/* ===== NAV ===== */
+nav{
+  position:sticky;top:0;z-index:100;background:rgba(45,45,45,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.08);padding:0 1rem;overflow-x:auto;
+}
+nav ul{display:flex;gap:0;list-style:none;max-width:1100px;margin:0 auto;padding:0.6rem 0}
+nav ul li{white-space:nowrap}
+nav ul li a{
+  display:block;padding:0.5rem 0.85rem;color:rgba(255,255,255,0.6);text-decoration:none;
+  font-size:0.78rem;font-weight:500;transition:all 0.2s;border-radius:6px;
+}
+nav ul li a:hover{color:var(--gold);background:rgba(212,168,83,0.1)}
+
+/* ===== SECTION ===== */
+section{padding:4rem 1.5rem;max-width:1100px;margin:0 auto}
+.section-tag{
+  display:inline-block;background:rgba(139,26,26,0.08);color:var(--crimson);
+  padding:0.2rem 1rem;border-radius:50px;font-size:0.72rem;font-weight:600;
+  letter-spacing:2px;margin-bottom:0.8rem;
+}
+section h2{
+  font-family:'Noto Serif SC',serif;font-size:clamp(1.5rem,2.8vw,2.2rem);
+  color:var(--black);margin-bottom:0.5rem;
+}
+section h2 .sub{font-size:1rem;color:var(--gray);font-weight:400;font-family:'Noto Sans SC',sans-serif}
+.section-desc{color:var(--gray);font-size:0.95rem;margin-bottom:2rem;max-width:750px}
+.section-divider{width:60px;height:3px;background:linear-gradient(90deg,var(--crimson),var(--gold));border-radius:2px;margin:0.5rem 0 2rem}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;margin:1.5rem 0}
+.card{
+  background:var(--card-bg);border-radius:14px;padding:1.8rem;box-shadow:0 2px 12px rgba(0,0,0,0.05);
+  border:1px solid var(--border);transition:all 0.3s;
+}
+.card:hover{box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+.card .icon{font-size:2rem;margin-bottom:0.6rem}
+.card h3{font-size:1.05rem;color:var(--black);margin-bottom:0.5rem}
+.card p{font-size:0.88rem;color:var(--gray);line-height:1.7}
+
+.full-card{
+  background:var(--card-bg);border-radius:14px;padding:2rem;box-shadow:0 2px 12px rgba(0,0,0,0.05);
+  border:1px solid var(--border);margin:1.5rem 0;
+}
+.full-card h3{font-size:1.1rem;color:var(--black);margin-bottom:0.8rem}
+.full-card ul{list-style:none;padding:0}
+.full-card ul li{
+  padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.88rem;
+  display:flex;align-items:flex-start;gap:0.8rem;
+}
+.full-card ul li:last-child{border-bottom:none}
+.full-card ul li .num{
+  display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+  border-radius:50%;background:rgba(139,26,26,0.08);color:var(--crimson);font-size:0.72rem;
+  font-weight:700;flex-shrink:0;margin-top:0.2rem;
+}
+
+.highlight-box{
+  background:linear-gradient(135deg,rgba(139,26,26,0.04),#FFF);border-left:4px solid var(--crimson);
+  border-radius:0 12px 12px 0;padding:1.5rem 2rem;margin:1.5rem 0;
+}
+.highlight-box h4{color:var(--black);font-size:0.95rem;margin-bottom:0.5rem}
+.highlight-box p{color:var(--gray);font-size:0.88rem;line-height:1.7}
+
+.kpi-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.82rem}
+.kpi-table th{background:var(--charcoal);color:#fff;padding:0.6rem 0.8rem;text-align:left;font-weight:600}
+.kpi-table td{padding:0.5rem 0.8rem;border-bottom:1px solid var(--border)}
+.kpi-table tr:nth-child(even){background:#F8FAFC}
+.kpi-table tr:hover{background:rgba(139,26,26,0.04)}
+
+.timeline{position:relative;padding-left:2rem;margin:1.5rem 0}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--crimson),var(--gold))}
+.timeline-item{position:relative;margin-bottom:1.8rem}
+.timeline-item::before{content:'';position:absolute;left:-1.65rem;top:0.5rem;width:12px;height:12px;border-radius:50%;background:var(--crimson);border:3px solid var(--smoke)}
+.timeline-item .phase{font-size:0.72rem;color:var(--crimson);font-weight:600;letter-spacing:1px}
+.timeline-item h4{font-size:1rem;color:var(--black);margin:0.1rem 0 0.3rem}
+.timeline-item p{font-size:0.85rem;color:var(--gray);line-height:1.6}
+
+.dialogue{
+  background:#FFF8E1;border-left:4px solid var(--amber);border-radius:0 12px 12px 0;
+  padding:1.2rem 1.5rem;margin:1.5rem 0;
+}
+.dialogue .q{color:#B45309;font-weight:600;font-size:0.85rem}
+.dialogue .a{color:var(--jade);font-size:0.85rem;margin-top:0.3rem;line-height:1.6}
+
+.con-box{
+  background:#FEF2F2;border-left:4px solid #DC2626;border-radius:0 12px 12px 0;
+  padding:1.2rem 1.5rem;margin:1rem 0;
+}
+.con-box .title{color:#DC2626;font-weight:700;font-size:0.9rem}
+.con-box .desc{color:#6B7280;font-size:0.82rem;margin-top:0.3rem;line-height:1.6}
+.con-box .sol{color:var(--jade);font-size:0.82rem;margin-top:0.3rem;line-height:1.6}
+
+.tag-gold{display:inline-block;background:rgba(212,168,83,0.12);color:#A67B2E;padding:0.15rem 0.6rem;border-radius:4px;font-size:0.72rem;font-weight:600}
+.tag-old{display:inline-block;background:rgba(139,26,26,0.08);color:var(--crimson);padding:0.15rem 0.6rem;border-radius:4px;font-size:0.72rem;font-weight:600}
+.tag-new{display:inline-block;background:rgba(31,122,94,0.1);color:var(--jade);padding:0.15rem 0.6rem;border-radius:4px;font-size:0.72rem;font-weight:600}
+
+footer{
+  background:var(--charcoal);color:rgba(255,255,255,0.35);text-align:center;
+  padding:2rem;font-size:0.75rem;letter-spacing:1px;
+}
+
+@media(max-width:768px){
+  section{padding:2.5rem 1rem}
+  nav ul li a{padding:0.3rem 0.6rem;font-size:0.7rem}
+  .card-grid{grid-template-columns:1fr}
+  .kpi-table{font-size:0.7rem}
+  .kpi-table th,.kpi-table td{padding:0.35rem 0.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+<div class="hero-particles"></div>
+<div class="hero-content">
+  <div class="hero-tag">✦ 运营诊断与增长报告</div>
+  <h1>禾川碳烤·烧鸟烧羊<br><span>新店增长方案</span></h1>
+  <div class="hero-sub">炭烤·烧鸟·烧羊 · 开发区泰达</div>
+  <div class="hero-badge">🔥 老店4.7分·深夜食堂榜第1名 | 同品牌新店·客单价¥150-300</div>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="hero-meta-num">🏮</div><div class="hero-meta-label">老店禾川本味</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-num">🔥</div><div class="hero-meta-label">新店炭烤·烧羊</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-num">💰</div><div class="hero-meta-label">¥150-300/人</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-num">📍</div><div class="hero-meta-label">开发区泰达</div></div>
+  </div>
+  <a href="#position" class="hero-cta">↓ 向下滚动</a>
+</div>
+</div>
+
+<nav>
+<ul>
+  <li><a href="#position">🎯 品牌诊断</a></li>
+  <li><a href="#diagnosis">🔍 现状诊断</a></li>
+  <li><a href="#contradiction">⚡ 核心矛盾</a></li>
+  <li><a href="#competition">🏁 竞争格局</a></li>
+  <li><a href="#strategy">🚀 增长战略</a></li>
+  <li><a href="#action">📅 行动方案</a></li>
+  <li><a href="#kpi">📊 KPI体系</a></li>
+</ul>
+</nav>
+
+<!-- ===== 01 · 品牌诊断 ===== -->
+<section id="position">
+  <div class="section-tag">✦ 01 · 品牌诊断与市场机会</div>
+  <h2>禾川现象：一个品牌·两种体验<span class="sub">· 老店新店如何打出组合拳</span></h2>
+  <div class="section-divider"></div>
+  <p class="section-desc">禾川本味已是滨海新区深夜食堂榜第1名（4.7分/¥122）。现在同一个老板+合伙人在旁边开「禾川碳烤·烧鸟烧羊」——这不仅是开分店，而是打造一个"禾川品牌矩阵"。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🏮</div>
+      <h3>老店：禾川本味·烧鸟店 <span class="tag-old">已成熟</span></h3>
+      <p>
+        <strong>评分：</strong>4.7 ★★★★☆<br>
+        <strong>人均：</strong>¥122<br>
+        <strong>定位：</strong>深夜食堂·烧鸟专门店<br>
+        <strong>优势：</strong>营业到凌晨3点·板前现烤·朋友小聚<br>
+        <strong>荣誉：</strong>滨海新区深夜食堂榜第1名<br>
+        <strong>口碑：</strong>提灯·烤槽子糕·食材新鲜
+      </p>
+    </div>
+    <div class="card">
+      <div class="icon">🔥</div>
+      <h3>新店：禾川碳烤·烧鸟烧羊 <span class="tag-new">即将开业</span></h3>
+      <p>
+        <strong>定位：</strong>中高端碳烤·烧鸟+烧羊<br>
+        <strong>人均：</strong>¥150-300（比老店高1-2档）<br>
+        <strong>位置：</strong>老店隔壁<br>
+        <strong>机会：</strong>客群共用·老店导流·组合消费<br>
+        <strong>挑战：</strong>如何差异定位·不左右互搏<br>
+        <strong>潜力：</strong>开发区高消费客群+旅游客群
+      </p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h3>双店协同优势 <span class="tag-gold">禾川品牌矩阵</span></h3>
+      <p>
+        <strong>① 品牌抱团：</strong>两个禾川→"禾川"品牌认知倍增<br>
+        <strong>② 客群互补：</strong>老客吃烧鸟→新客吃碳烤烧羊→互相导流<br>
+        <strong>③ 场景错位：</strong>老店深夜食堂·新店正餐宴请→全天覆盖<br>
+        <strong>④ 成本分摊：</strong>供应链/食材/管理共享<br>
+        <strong>⑤ 抗竞争：</strong>隔壁店即是护城河
+      </p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h4>🔥 市场机会判断</h4>
+    <p>开发区泰达是天津高消费区域，但高端烧鸟+烧肉+烧羊的复合型餐厅稀缺。老店4.7分的口碑背书就是新店最好的广告——<strong>关键问题不是"有没有市场"，而是"新店和老店怎么分"。</strong></p>
+  </div>
+</section>
+
+<!-- ===== 02 · 现状诊断 ===== -->
+<section id="diagnosis">
+  <div class="section-tag">✦ 02 · 现状深度诊断</div>
+  <h2>站在老店肩膀上看新店<span class="sub">· 优势与短板并存</span></h2>
+  <div class="section-divider"></div>
+  <p class="section-desc">禾川做新店不是从零起步，而是"带着4.7分的光环起跑"。但光环既是溢价，也是包袱——从四个维度看真实处境。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">⭐</div>
+      <h3>① 品牌势能——强起点</h3>
+      <p>
+        <strong>优势：</strong>老店4.7分·深夜食堂第1名·80+条口碑内容<br>
+        <strong>机会：</strong>老店口碑可以直接为新店背书——"禾川出品，必属精品"<br>
+        <strong>风险：</strong>新店如果品质达不到老店水准，反而会拉低品牌整体口碑<br>
+        <strong>对策：</strong>开业前必须反复试菜，确保老店客群来吃能点头</p>
+    </div>
+    <div class="card">
+      <div class="icon">📍</div>
+      <h3>② 选址位置——双刃剑</h3>
+      <p>
+        <strong>优势：</strong>紧邻老店，老客自然到访·近极地海洋世界+方特·旅游客群<br>
+        <strong>挑战：</strong>银珠大酒店边的位置，自然流量依赖老店带客<br>
+        <strong>对策：</strong>开业必须做老客导流活动，否则白瞎了隔壁的区位</p>
+    </div>
+    <div class="card">
+      <div class="icon">💰</div>
+      <h3>③ 客单价定位——敏感区</h3>
+      <p>
+        <strong>现状：</strong>¥150-300，比老店高30%-150%<br>
+        <strong>风险：</strong>老店¥122口碑好是因为性价比，新店涨价后老客能否接受？<br>
+        <strong>对策：</strong>必须给老客专属优惠（老店消费记录可换新店折扣）· 让老客觉得"升级了"而不是"贵了"</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏮</div>
+      <h3>④ 品类定位——差异化待明确</h3>
+      <p>
+        <strong>现状：</strong>"烧鸟+烧羊+碳烤"三者结合，品类丰富但定位需聚焦<br>
+        <strong>机会：</strong>天津烧鸟店多，烧羊+碳烤的复合型餐厅少<br>
+        <strong>风险：</strong>消费者难以一句话说清"禾川碳烤是什么"<br>
+        <strong>对策：</strong>打"碳烤双绝"概念——日式烧鸟+西北烧羊，一店两吃</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 · 核心矛盾 ===== -->
+<section id="contradiction">
+  <div class="section-tag">✦ 03 · 核心矛盾拆解</div>
+  <h2>双品牌必须跨越的4道坎<span class="sub">· 每个矛盾的背后都有增长按钮</span></h2>
+  <div class="section-divider"></div>
+  <p class="section-desc">老店做得好，不代表新店自然就会好。双品牌运营有其独特的结构性矛盾——解决了就是别人抄不走的壁垒。</p>
+
+  <div class="con-box">
+    <div class="title">矛盾一：「左右互搏——新店抢老店生意怎么办？」</div>
+    <div class="desc">两家店紧挨着，品类高度重叠（都有烧鸟），价格带又交叉（老店¥122，新店¥150起）。老客可能分流，新客可能搞混。</div>
+    <div class="sol">💡 解决方案：<strong>场景错位定位</strong>——老店＝深夜食堂·轻松小聚·¥122（一人食/朋友小酌）·新店＝正餐宴请·品质聚餐·¥200+（请客/约会/家庭）·让消费者形成"想吃烧鸟随便去老店，想请客吃好的去新店"的认知。</div>
+  </div>
+
+  <div class="con-box">
+    <div class="title">矛盾二：「¥200+的碳烤烧羊，开发区消费得起吗？」</div>
+    <div class="desc">泰达是有消费力的区域，但¥200+的烧鸟+烧肉+烧羊组合，在天津不算便宜。能不能撑起这个客单价，靠的是产品力+场景感+服务体验。</div>
+    <div class="sol">💡 解决方案：<strong>峰值体验设计</strong>——装修有格调（炭火明档+日式+烟火气）· 食材有故事（烧羊用宁夏滩羊/烧鸟用散养鸡）· 服务有温度（每道菜讲解吃法）· 让客人觉得"这钱花得值"。</div>
+  </div>
+
+  <div class="con-box">
+    <div class="title">矛盾三：「烧鸟+烧羊——两个品类，一套厨房撑得住吗？」</div>
+    <div class="desc">烧鸟和烧羊对厨师的技能要求完全不同——烧鸟讲究火候和酱汁，烧羊讲究腌料和炭烤。一个厨房两套班子，管理成本高。</div>
+    <div class="sol">💡 解决方案：<strong>分区明档设计</strong>——烧鸟区+烧羊区独立明档，视觉上形成"双档口"体验，顾客看着炭火吃更有食欲。同时两个档口可分摊炉火/备料成本。</div>
+  </div>
+
+  <div class="con-box">
+    <div class="title">矛盾四：「新店和老店都叫'禾川'，消费者分不清怎么办？」</div>
+    <div class="desc">两个名字相似（禾川本味 vs 禾川碳烤），位置紧邻，点评上可能混为一谈。搜索走偏会导致客源错配。</div>
+    <div class="sol">💡 解决方案：<strong>点评双店独立运营</strong>——两个单独的点评店铺页·不同的定位标签和分类·老店引流到新店可通过"老店收藏送新店优惠券"机制·门口醒目区分标识"禾川碳烤·烧鸟烧羊"</div>
+  </div>
+</section>
+
+<!-- ===== 04 · 竞争格局 ===== -->
+<section id="competition">
+  <div class="section-tag">✦ 04 · 竞争格局</div>
+  <h2>开发区餐饮生态与禾川位置<span class="sub">· 找准自己的生态位</span></h2>
+  <div class="section-divider"></div>
+  <p class="section-desc">开发区泰达餐饮以中高端为主，日式烧鸟+碳烤+烧羊的复合形态在此赛道属于稀缺品类——但替代品威胁来自日式烧肉和中式烧烤。</p>
+
+  <div class="full-card">
+    <h3><span class="emoji">🏁</span> 开发区泰达餐饮竞争格局</h3>
+    <ul>
+      <li><span class="num">1</span> <strong>日式烧鸟专门店</strong> —— 老店禾川本味¥122已经占了深夜食堂第1名——<span style="color:var(--jade);font-weight:500">新店向上走，不跟老店打</span></li>
+      <li><span class="num">2</span> <strong>日式烧肉/烤肉</strong> —— ¥150-300主流价格带，竞品多——<span style="color:var(--jade);font-weight:500">用"烧鸟+烧羊"的组合差异化突围</span></li>
+      <li><span class="num">3</span> <strong>中式烧烤/羊肉串</strong> —— ¥80-120，大众消费——<span style="color:var(--jade);font-weight:500">新店用滩羊+日式碳烤的"升级版"做差异化</span></li>
+      <li><span class="num">4</span> <strong>高端日料/怀石</strong> —— ¥300+，正式宴请——<span style="color:var(--jade);font-weight:500">新店介于中间，比烧肉有特色，比怀石轻松</span></li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <h4>🎯 禾川碳烤的竞争位置</h4>
+    <p><strong>"日式碳烤+西北烧羊"一店双吃的独特定位，在泰达没有直接竞品。</strong><br>
+       核心竞争对手不是同类店，而是消费者的"选择预算"——同样是人均¥200，他为什么选择禾川碳烤而不是去别家吃烧肉？答案就是：<strong>来禾川能同时吃到最好的烧鸟和最好的烧羊。</strong></p>
+  </div>
+</section>
+
+<!-- ===== 05 · 增长战略 ===== -->
+<section id="strategy">
+  <div class="section-tag">✦ 05 · 增长战略</div>
+  <h2>禾川碳烤增长金线<span class="sub">· 三轴驱动·双店协同</span></h2>
+  <div class="section-divider"></div>
+  <p class="section-desc">以"碳烤双绝"为品牌灵魂，以"老店口碑"为信任基础，以"双店协同"为增长引擎——让禾川成为开发区吃烧鸟·吃烧羊的第一选择。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">🔥</div>
+      <h3>轴一 · 产品力</h3>
+      <p><strong>打造"碳烤双绝"爆品矩阵</strong><br>
+         <span class="tag-old">烧鸟线</span> 提灯·鸡软骨·紫苏梅肉（老店招牌，新店品质升级版）<br>
+         <span class="tag-new">烧羊线</span> 宁夏滩羊排·红柳大串·碳烤羊腿（新店独家）<br>
+         <span class="tag-gold">独家线</span> 烤槽子糕（老店网红单品到新店升级）<br>
+         每道爆品配"食材溯源卡"——宁夏滩羊/散养鸡/日式酱料</p>
+    </div>
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>轴二 · 运营力</h3>
+      <p><strong>双店联动的三位一体运营体系</strong><br>
+         • <strong>双店独立点评页</strong>——老店继续深耕深夜食堂标签，新店打"碳烤·烧羊"新标签<br>
+         • <strong>老客导流计划</strong>——老店收藏送新店优惠券（¥50抵扣）<br>
+         • <strong>团购差异化</strong>——老店主打¥58/双人烧鸟体验·新店主打¥198/双人碳烤双绝<br>
+         • <strong>智能收银</strong>——双店数据打通·会员共享·储值通用</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>轴三 · 品牌力</h3>
+      <p><strong>"禾川"=开发区烧鸟+烧羊的第一记忆</strong><br>
+         • 品牌slogan：<strong>"碳烤双绝·禾川一店"</strong><br>
+         • 装修调性：炭火明档+日式+工业风——区别于老店的温馨深夜食堂，新店走"高级烟火气"<br>
+         • 双店联动活动：每月"禾川双店日"——两店同庆·双重优惠<br>
+         • 小红书/抖音：老店的深夜食堂内容+新店的碳烤宴请内容构建品牌矩阵</p>
+    </div>
+  </div>
+
+  <div class="dialogue">
+    <div class="q">💬 老板可能会担心："两家店太近了，会不会互相影响？"</div>
+    <div class="a">👉 近反而是优势——两家店挨着就是"禾川美食街"！老客想吃便宜的烧鸟去老店，请客/约会去新店。两店门头双品牌曝光，等于在街边打了双倍广告。全国成功的餐饮品牌（如太二/怂火锅）都是多品牌矩阵打法——同一个商圈开不同定位的店，反而把对手挤出去。</div>
+  </div>
+</section>
+
+<!-- ===== 06 · 行动方案 ===== -->
+<section id="action">
+  <div class="section-tag">✦ 06 · 30/60/90天行动方案</div>
+  <h2>分阶段推进计划<span class="sub">· 装修期→开业引爆→双店协同</span></h2>
+  <div class="section-divider"></div>
+  <p class="section-desc">新店装修期间就要开始利用老店资源做预热。开业后第一个月重点是"让老客知道禾川有新店了"。</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="phase">🟡 第一阶段 · 蓄势</div>
+      <h4>0-30天 · 装修期·立刻能做的事</h4>
+      <p>
+        <strong>✅ 大众点评新店页开通</strong> —— 提交资料创建「禾川碳烤·烧鸟烧羊」独立店铺页<br>
+        <strong>✅ 老店导流预热</strong> —— 老店门口放新店预告海报·微信群预热·收藏送券<br>
+        <strong>✅ 双店收银系统</strong> —— 采购美团收银，确保双店数据互通·会员共享·储值通用<br>
+        <strong>✅ 菜单定版</strong> —— 烧鸟线（升级版）+ 烧羊线（独家）+ 独家单品<br>
+        <strong>✅ 员工招聘+培训</strong> —— 烧鸟师傅（可老店调）+ 烧羊师傅（新招）· 双店统一服务标准<br>
+        <strong>✅ 装修期内容</strong> —— 老店社群每日播报新店进度，保持期待感</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="phase">🟢 第二阶段 · 引爆</div>
+      <h4>30-60天 · 试营业+正式开业</h4>
+      <p>
+        <strong>✅ 老客尝鲜日</strong> —— 开业前3天仅对老店储值会员开放（独家品鉴·限量100位）<br>
+        <strong>✅ 正式开业</strong> —— 持老店消费记录到新店享88折（证明是禾川老客）<br>
+        <strong>✅ 团购上线</strong> —— ¥198碳烤双绝双人餐（引流）· ¥398四人烧羊宴（利润）<br>
+        <strong>✅ 达人探店</strong> —— 邀请天津本地5-8位美食达人，突出"碳烤双绝·一店两吃"概念<br>
+        <strong>✅ 开业活动</strong> —— 前7天满200送50元新店储值券+送老店烧鸟串体验券</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="phase">🔵 第三阶段 · 增长</div>
+      <h4>60-90天 · 双店协同·品牌成型</h4>
+      <p>
+        <strong>✅ 双店会员体系打通</strong> —— 储值通用·积分通用·权益升级<br>
+        <strong>✅ 场景营销深化</strong> —— 老店推"深夜食堂·一人食"，新店推"朋友聚餐·请客就来"<br>
+        <strong>✅ 抖音/小红书内容矩阵</strong> —— 老店深夜氛围内容+新店碳烤盛宴内容<br>
+        <strong>✅ 数据分析优化</strong> —— 双店客流对比·客群画像·菜品调整·定价优化<br>
+        <strong>✅ 双店联动活动</strong> —— "5月禾川美食节"——两店同庆，任何一店消费送另一店优惠券</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 · KPI体系 ===== -->
+<section id="kpi">
+  <div class="section-tag">✦ 07 · KPI追踪体系</div>
+  <h2>用数据说话<span class="sub">· 每两周复盘·低于预期必须调整</span></h2>
+  <div class="section-divider"></div>
+  <p class="section-desc">新店KPI分为两类：内部数据（新店自己的经营指标）和协同数据（双店联动效果）。每两周一次复盘。</p>
+
+  <h3 style="color:var(--black);margin-top:1.5rem">🎯 新店KPI目标</h3>
+  <table class="kpi-table">
+    <tr><th>指标</th><th>开业首月（30-60天）</th><th>增长期（60-90天）</th><th>稳定期（第4-6月）</th></tr>
+    <tr><td>大众点评评分</td><td>冲4.3+</td><td>4.5+</td><td>4.6+</td></tr>
+    <tr><td>月评价数</td><td>30+条</td><td>累计80+条</td><td>月增40+条</td></tr>
+    <tr><td>月营收目标</td><td>¥80,000+</td><td>¥150,000+</td><td>¥250,000+</td></tr>
+    <tr><td>客单价</td><td>¥180</td><td>¥200</td><td>¥220</td></tr>
+    <tr><td>老客导流率</td><td>30%（新店客源来自老店）</td><td>20%</td><td>15%</td></tr>
+    <tr><td>会员新增</td><td>200人</td><td>累计500人</td><td>累计1,000人</td></tr>
+    <tr><td>团购核销率</td><td>≥70%</td><td>≥75%</td><td>≥75%</td></tr>
+    <tr><td>双店会员互通率</td><td>—</td><td>≥15%</td><td>≥30%</td></tr>
+  </table>
+
+  <h3 style="color:var(--black);margin-top:2rem">📊 核心指标健康线</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">⭐</div>
+      <h3>评分健康线</h3>
+      <p>• 目标≥4.5，低于4.3出整改方案<br>
+         • 差评率目标＜10%<br>
+         • 差评回复：2小时内响应</p>
+    </div>
+    <div class="card">
+      <div class="icon">💵</div>
+      <h3>营收健康线</h3>
+      <p>• 翻台率≥1.5轮（晚市）<br>
+         • 烧鸟/烧羊/酒水营收比=4:4:2<br>
+         • 酒水毛利率最高·重点推</p>
+    </div>
+    <div class="card">
+      <div class="icon">👥</div>
+      <h3>双店协同健康线</h3>
+      <p>• 双店会员互通率≥30%<br>
+         • 新店老客导流率15-30%<br>
+         • 两店互推券核销率≥20%</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔥</div>
+      <h3>品类健康线</h3>
+      <p>• 烧羊类营收占比≥40%<br>
+         • "碳烤双绝"套餐点单率≥50%<br>
+         • 酒水点单率≥60%</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h4>💡 总结·一句话</h4>
+    <p>禾川的竞争力不在于"一家店做得很好"，而在于<strong>"两个禾川站在一起，开发区吃烧鸟烧羊的地方就是禾川"</strong>。美团收银双店打通是实现这套协同体系的基础——会员互通·储值通用·数据分析·精准营销，全靠它跑起来。</p>
+  </div>
+</section>
+
+<footer>
+  禾川碳烤·烧鸟烧羊 · 运营诊断与增长报告 · 娄苏制 · 2026年5月
+</footer>
+
+</body>
+</html>
